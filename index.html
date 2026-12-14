@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0B132B">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GMENDONÇA BARBOSA">
+    <meta name="description" content="Aplicativo oficial de divulgação e venda dos 31 livros do escritor GMENDONÇA BARBOSA. Edições UICLAP, Kindle/Amazon e exemplares autografados.">
+    <title>GMENDONÇA BARBOSA | Livraria Oficial (31 Obras)</title>
+
+    <!-- Ícone SVG Inline para Instalação PWA no Celular -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230B132B'/%3E%3Crect x='26' y='26' width='460' height='460' rx='90' fill='none' stroke='%23D4A853' stroke-width='10'/%3E%3Ctext x='256' y='288' text-anchor='middle' fill='%23D4A853' font-family='Georgia, serif' font-weight='bold' font-size='172' letter-spacing='-4'%3EGMB%3C/text%3E%3Ctext x='256' y='368' text-anchor='middle' fill='%23FAF6EE' font-family='sans-serif' font-weight='bold' font-size='32' letter-spacing='7'%3ELIVRARIA%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230B132B'/%3E%3Crect x='26' y='26' width='460' height='460' rx='64' fill='none' stroke='%23D4A853' stroke-width='10'/%3E%3Ctext x='256' y='288' text-anchor='middle' fill='%23D4A853' font-family='Georgia, serif' font-weight='bold' font-size='172'%3EGMB%3C/text%3E%3Ctext x='256' y='368' text-anchor='middle' fill='%23FAF6EE' font-family='sans-serif' font-weight='bold' font-size='32' letter-spacing='7'%3ELIVRARIA%3C/text%3E%3C/svg%3E">
+
+    <!-- Manifesto PWA Embutido -->
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22GMENDON%C3%87A%20BARBOSA%20%7C%20Livraria%20Oficial%22%2C%22short_name%22%3A%22GMendon%C3%A7a%22%2C%22description%22%3A%22Cat%C3%A1logo%20oficial%20com%2031%20obras%20de%20GMENDON%C3%87A%20BARBOSA%20na%20UICLAP%20e%20Amazon.%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230B132B%22%2C%22theme_color%22%3A%22%230B132B%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'112'%2520fill%3D'%25230B132B'%2F%253E%253Ctext%2520x%3D'256'%2520y%3D'288'%2520text-anchor%3D'middle'%2520fill%3D'%2523D4A853'%2520font-family%3D'Georgia%2C%2520serif'%2520font-weight%3D'bold'%2520font-size%3D'172'%253EGMB%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tipografia Editorial: Playfair Display, Cormorant Garamond e Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: {
+                            950: '#060B19',
+                            900: '#0B132B',
+                            800: '#111A2E',
+                            700: '#1C2947',
+                        },
+                        gold: {
+                            300: '#E8C984',
+                            400: '#D4A853',
+                            500: '#C4933B',
+                            600: '#B8860B',
+                        },
+                        ivory: {
+                            50: '#FAF6EE',
+                            100: '#F2ECE0',
+                            200: '#E5DCCB',
+                            300: '#D3C5AC',
+                        },
+                        ink: '#172033'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'book': '0 14px 26px -6px rgba(11, 19, 43, 0.45), 0 4px 10px -2px rgba(11, 19, 43, 0.2)',
+                        'nav': '0 -6px 24px rgba(11, 19, 43, 0.09)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Lombada realista 3D para capas */
+        .book-spine::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: 0;
+            width: 8px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.34) 0%, rgba(0,0,0,0.35) 45%, rgba(255,255,255,0.16) 78%, rgba(0,0,0,0.08) 100%);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 5.5rem); }
+        .bottom-nav-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up { animation: fadeUp 0.26s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-ivory-200/80 text-ink font-sans antialiased selection:bg-gold-400/30 selection:text-midnight-950">
+
+    <!-- Container Mobile-First App Shell -->
+    <div class="max-w-[480px] mx-auto min-h-screen bg-ivory-50 shadow-2xl relative flex flex-col border-x border-ivory-300/70">
+
+        <!-- ========================================== -->
+        <!-- CABEÇALHO FIXO DISCRETO                    -->
+        <!-- ========================================== -->
+        <header class="sticky top-0 z-30 bg-midnight-900/95 backdrop-blur-md text-ivory-50 px-4 py-3 flex items-center justify-between border-b border-gold-400/30 shadow-md">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('inicio')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-300 via-gold-400 to-gold-600 p-0.5 shadow-inner shrink-0">
+                    <div class="w-full h-full bg-midnight-950 rounded-[10px] flex items-center justify-center font-serif font-bold text-sm text-gold-400 tracking-tighter">
+                        GMB
+                    </div>
+                </div>
+                <div>
+                    <h1 class="font-serif text-[15px] font-bold tracking-wider text-gold-400 leading-none">GMENDONÇA BARBOSA</h1>
+                    <p class="text-[10px] text-ivory-200/80 tracking-widest uppercase mt-1">Acervo Oficial • 31 Obras</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+                <button onclick="openQuickSearch()" aria-label="Buscar livro"
+                        class="w-9 h-9 rounded-full bg-midnight-800 hover:bg-midnight-700 active:scale-95 flex items-center justify-center text-gold-300 transition">
+                    <i class="ph ph-magnifying-glass text-lg"></i>
+                </button>
+                <button onclick="shareContent('GMENDONÇA BARBOSA — Livraria Oficial (31 Obras)', 'Explore e adquira os 31 livros publicados pelo escritor GMENDONÇA BARBOSA na UICLAP, Amazon/Kindle ou peça exemplares autografados!')"
+                        aria-label="Compartilhar aplicativo"
+                        class="w-9 h-9 rounded-full bg-midnight-800 hover:bg-midnight-700 active:scale-95 flex items-center justify-center text-gold-300 transition">
+                    <i class="ph ph-share-network text-lg"></i>
+                </button>
+                <button onclick="switchTab('sacola')" aria-label="Ver sacola"
+                        class="relative w-9 h-9 rounded-full bg-midnight-800 hover:bg-midnight-700 active:scale-95 flex items-center justify-center text-ivory-50 transition">
+                    <i class="ph ph-shopping-bag text-lg"></i>
+                    <span id="top-cart-badge" class="hidden absolute -top-1 -right-1 bg-gold-400 text-midnight-950 text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ========================================== -->
+        <!-- CORPO PRINCIPAL (4 ABAS DO APLICATIVO)     -->
+        <!-- ========================================== -->
+        <main class="flex-1 pb-safe overflow-x-hidden">
+
+            <!-- ====================================== -->
+            <!-- ABA 1: INÍCIO (VITRINES & DESTAQUES)   -->
+            <!-- ====================================== -->
+            <section id="view-inicio" class="tab-view animate-fade-up">
+
+                <!-- Hero Editorial do Autor -->
+                <div class="relative bg-gradient-to-b from-midnight-900 to-midnight-800 text-ivory-50 px-5 pt-6 pb-7 rounded-b-[30px] overflow-hidden shadow-lg border-b border-gold-400/25">
+                    <div class="absolute -right-14 -top-14 w-52 h-52 rounded-full bg-gold-400/15 blur-2xl pointer-events-none"></div>
+                    <div class="absolute -left-10 bottom-0 w-36 h-36 rounded-full bg-gold-600/15 blur-xl pointer-events-none"></div>
+
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-300 text-[10px] font-bold uppercase tracking-wider">
+                            <i class="ph-fill ph-seal-check text-gold-400"></i> 31 Obras Publicadas
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-midnight-950/70 border border-ivory-50/15 text-ivory-100 text-[10px] font-semibold">
+                            <i class="ph-fill ph-books text-gold-400"></i> UICLAP & Amazon Kindle
+                        </span>
+                    </div>
+
+                    <h2 class="font-serif text-[25px] font-bold leading-tight text-white">
+                        O Universo Literário de <span class="text-gold-400">GMENDONÇA BARBOSA</span>
+                    </h2>
+                    <p class="text-ivory-200/85 text-xs mt-2 leading-relaxed">
+                        Suspense histórico, a série investigativa do <strong>Coronel Reyzig</strong>, crônicas irreverentes de Fortaleza, filosofia poética e edições internacionais.
+                    </p>
+
+                    <!-- Botões Rápidos -->
+                    <div class="mt-5 grid grid-cols-2 gap-2.5">
+                        <button onclick="switchTab('catalogo')" class="bg-gradient-to-r from-gold-400 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-midnight-950 font-extrabold py-3 px-3 rounded-xl shadow-md active:scale-[0.98] transition flex items-center justify-center gap-1.5 text-xs">
+                            <i class="ph-bold ph-books text-base"></i>
+                            Catálogo (31)
+                        </button>
+                        <button onclick="openAmazonFilter()" class="bg-midnight-950/80 hover:bg-midnight-700 text-gold-300 border border-gold-400/40 font-bold py-3 px-3 rounded-xl active:scale-[0.98] transition flex items-center justify-center gap-1.5 text-xs">
+                            <i class="ph-bold ph-sparkle text-base text-gold-400"></i>
+                            Amazon + UICLAP (9)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carrossel 1: Disponíveis na Amazon & UICLAP -->
+                <div class="mt-6">
+                    <div class="px-5 flex items-center justify-between mb-2.5">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <h3 class="font-serif text-lg font-bold text-midnight-900">Disponíveis na Amazon & UICLAP</h3>
+                            </div>
+                            <p class="text-[11px] text-ink/65">9 obras em edição impressa UICLAP e digital Amazon/Kindle</p>
+                        </div>
+                        <button onclick="openAmazonFilter()" class="text-xs font-bold text-gold-600 hover:text-gold-500 flex items-center gap-0.5 shrink-0">
+                            Ver todos <i class="ph-bold ph-caret-right"></i>
+                        </button>
+                    </div>
+                    <div id="shelf-amazon" class="flex gap-3.5 overflow-x-auto px-5 pb-3 pt-1 snap-x snap-mandatory no-scrollbar"></div>
+                </div>
+
+                <!-- Carrossel 2: Série Coronel Reyzig -->
+                <div class="mt-4">
+                    <div class="px-5 flex items-center justify-between mb-2.5">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-midnight-900">Série Coronel Reyzig</h3>
+                            <p class="text-[11px] text-ink/65">Missões secretas, códigos cifrados e investigação</p>
+                        </div>
+                        <button onclick="goToCategory('Série Reyzig')" class="text-xs font-bold text-gold-600 hover:text-gold-500 flex items-center gap-0.5 shrink-0">
+                            Ver série <i class="ph-bold ph-caret-right"></i>
+                        </button>
+                    </div>
+                    <div id="shelf-reyzig" class="flex gap-3.5 overflow-x-auto px-5 pb-3 pt-1 snap-x snap-mandatory no-scrollbar"></div>
+                </div>
+
+                <!-- Banner Informativo: Canais Oficiais de Compra -->
+                <div class="px-5 mt-3">
+                    <div class="bg-gradient-to-br from-midnight-900 to-midnight-800 rounded-2xl p-4 text-ivory-50 border border-gold-400/35 shadow-md">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gold-400/15 border border-gold-400/40 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="ph-duotone ph-book-open-text text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-base font-bold text-gold-300">Três Formas de Adquirir</h4>
+                                <p class="text-[11px] text-ivory-200/85 mt-1 leading-relaxed">
+                                    <strong>1. Livro Físico (UICLAP):</strong> Envio oficial para todo o Brasil.<br>
+                                    <strong>2. Kindle / Amazon:</strong> Leitura imediata nos 9 títulos disponíveis.<br>
+                                    <strong>3. Exemplar Autografado:</strong> Adicione à <em>Sacola</em> e peça direto ao autor.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carrossel 3: Crônicas de Fortaleza & Humor -->
+                <div class="mt-5">
+                    <div class="px-5 flex items-center justify-between mb-2.5">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-midnight-900">Crônicas de Fortaleza & Humor</h3>
+                            <p class="text-[11px] text-ink/65">A boemia do Bar do Chiquinho e a alma cearense</p>
+                        </div>
+                        <button onclick="goToCategory('Crônicas & Humor')" class="text-xs font-bold text-gold-600 hover:text-gold-500 flex items-center gap-0.5 shrink-0">
+                            Ver todas <i class="ph-bold ph-caret-right"></i>
+                        </button>
+                    </div>
+                    <div id="shelf-cronicas" class="flex gap-3.5 overflow-x-auto px-5 pb-3 pt-1 snap-x snap-mandatory no-scrollbar"></div>
+                </div>
+
+                <!-- Carrossel 4: Ficção Histórica & Mistério -->
+                <div class="mt-4">
+                    <div class="px-5 flex items-center justify-between mb-2.5">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-midnight-900">Ficção Histórica & Mistério</h3>
+                            <p class="text-[11px] text-ink/65">O Quinto Oculto, tesouros coloniais e enigmas históricos</p>
+                        </div>
+                        <button onclick="goToCategory('Ficção Histórica')" class="text-xs font-bold text-gold-600 hover:text-gold-500 flex items-center gap-0.5 shrink-0">
+                            Ver mais <i class="ph-bold ph-caret-right"></i>
+                        </button>
+                    </div>
+                    <div id="shelf-historica" class="flex gap-3.5 overflow-x-auto px-5 pb-3 pt-1 snap-x snap-mandatory no-scrollbar"></div>
+                </div>
+
+                <!-- Carrossel 5: Edições Internacionais -->
+                <div class="mt-4">
+                    <div class="px-5 flex items-center justify-between mb-2.5">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-midnight-900">Edições Internacionais</h3>
+                            <p class="text-[11px] text-ink/65">Obras traduzidas para o inglês (UICLAP & Amazon)</p>
+                        </div>
+                        <button onclick="goToCategory('Edições em Inglês')" class="text-xs font-bold text-gold-600 hover:text-gold-500 flex items-center gap-0.5 shrink-0">
+                            Ver todas <i class="ph-bold ph-caret-right"></i>
+                        </button>
+                    </div>
+                    <div id="shelf-internacional" class="flex gap-3.5 overflow-x-auto px-5 pb-3 pt-1 snap-x snap-mandatory no-scrollbar"></div>
+                </div>
+
+                <!-- Exploração por Gênero -->
+                <div class="px-5 mt-5">
+                    <h3 class="font-serif text-lg font-bold text-midnight-900 mb-2.5">Navegar por Coleção</h3>
+                    <div id="home-genre-grid" class="grid grid-cols-2 gap-2"></div>
+                </div>
+
+                <!-- Epígrafe -->
+                <div class="px-5 mt-6 mb-2">
+                    <blockquote class="bg-ivory-100 border-l-4 border-gold-600 p-4 rounded-r-2xl shadow-2xs">
+                        <p class="font-editorial italic text-lg text-midnight-900 leading-snug">
+                            “Da erudição dos clássicos gregos aos segredos da história brasileira e às mesas boêmias de Fortaleza, cada livro guarda uma jornada singular.”
+                        </p>
+                        <footer class="text-[11px] font-bold text-midnight-800 mt-2 tracking-widest uppercase">
+                            — GMENDONÇA BARBOSA
+                        </footer>
+                    </blockquote>
+                </div>
+            </section>
+
+            <!-- ====================================== -->
+            <!-- ABA 2: CATÁLOGO (31)                   -->
+            <!-- ====================================== -->
+            <section id="view-catalogo" class="tab-view hidden animate-fade-up">
+                <div class="px-4 pt-4 pb-3 bg-ivory-50/95 backdrop-blur-md sticky top-[61px] z-20 border-b border-ivory-200">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <div>
+                            <h2 class="font-serif text-xl font-bold text-midnight-900 leading-none">Catálogo Completo</h2>
+                            <p id="catalog-counter-text" class="text-[11px] text-ink/70 mt-1">Exibindo 31 de 31 obras publicadas</p>
+                        </div>
+
+                        <select id="sort-select" onchange="renderCatalog()" aria-label="Ordenar livros"
+                                class="text-[11px] font-semibold bg-white border border-ivory-300 rounded-xl px-2.5 py-2 text-midnight-900 focus:outline-none focus:border-gold-600">
+                            <option value="default">Ordenar: Padrão</option>
+                            <option value="az">Ordem Alfabética (A–Z)</option>
+                            <option value="uiclap-asc">Menor Preço UICLAP</option>
+                            <option value="amazon-asc">Menor Preço Amazon</option>
+                        </select>
+                    </div>
+
+                    <!-- Busca Instantânea -->
+                    <div class="relative mb-2.5">
+                        <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-ink/45 text-base"></i>
+                        <input type="text" id="search-input" oninput="renderCatalog()" placeholder="Buscar título, subtítulo, Reyzig, Fortaleza..."
+                               class="w-full pl-9 pr-8 py-2.5 bg-white border border-ivory-300 rounded-xl text-xs text-ink placeholder:text-ink/45 focus:outline-none focus:border-gold-600 transition">
+                        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-ink/50 hover:text-ink" aria-label="Limpar busca">
+                            <i class="ph-bold ph-x-circle text-base"></i>
+                        </button>
+                    </div>
+
+                    <!-- Chips de Filtro (Todos, Com Amazon (9) e Categorias) -->
+                    <div id="genre-filters" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+                </div>
+
+                <!-- Grid 2 Colunas -->
+                <div id="catalog-grid" class="px-4 pt-4 grid grid-cols-2 gap-3"></div>
+            </section>
+
+            <!-- ====================================== -->
+            <!-- ABA 3: AUTOR                           -->
+            <!-- ====================================== -->
+            <section id="view-autor" class="tab-view hidden animate-fade-up">
+                <!-- Cabeçalho Perfil -->
+                <div class="bg-gradient-to-b from-midnight-900 to-midnight-800 text-ivory-50 px-5 pt-6 pb-7 rounded-b-[30px] relative overflow-hidden shadow-lg border-b border-gold-400/25">
+                    <div class="flex items-center gap-4">
+                        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-gold-300 via-gold-400 to-gold-600 p-0.5 shadow-lg shrink-0">
+                            <div class="w-full h-full bg-midnight-950 rounded-[14px] flex flex-col items-center justify-center text-center">
+                                <span class="font-serif text-2xl font-bold text-gold-400 tracking-tighter">GMB</span>
+                                <span class="text-[8px] uppercase tracking-widest text-ivory-200/75 mt-0.5">Escritor</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Biografia Oficial</span>
+                            <h2 class="font-serif text-xl font-bold text-white leading-tight mt-0.5">GMENDONÇA BARBOSA</h2>
+                            <p class="text-[11px] text-ivory-200/85 mt-1 flex items-center gap-1">
+                                <i class="ph-fill ph-map-pin text-gold-400"></i> Macau/RN • Rio de Janeiro • Fortaleza/CE
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Estatísticas do Autor -->
+                    <div class="grid grid-cols-3 gap-2 mt-5">
+                        <div class="bg-midnight-950/70 border border-gold-400/30 rounded-xl p-2.5 text-center">
+                            <span class="font-serif text-xl font-bold text-gold-400 block leading-none">31</span>
+                            <span class="text-[10px] text-ivory-200/80 mt-1 block">Obras Publicadas</span>
+                        </div>
+                        <div class="bg-midnight-950/70 border border-gold-400/30 rounded-xl p-2.5 text-center">
+                            <span class="font-serif text-xl font-bold text-gold-400 block leading-none">2</span>
+                            <span class="text-[10px] text-ivory-200/80 mt-1 block">Idiomas (PT / EN)</span>
+                        </div>
+                        <div class="bg-midnight-950/70 border border-gold-400/30 rounded-xl p-2.5 text-center">
+                            <span class="font-serif text-xl font-bold text-gold-400 block leading-none">9</span>
+                            <span class="text-[10px] text-ivory-200/80 mt-1 block">Títulos na Amazon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Texto Biográfico -->
+                <div class="px-5 py-5 space-y-4">
+                    <div class="bg-white p-5 rounded-2xl border border-ivory-200 shadow-xs space-y-3 text-xs sm:text-sm text-ink/90 leading-relaxed">
+                        <h3 class="font-serif text-lg font-bold text-midnight-900">Trajetória Literária & Formação</h3>
+                        <p>
+                            Nascido em <strong>Macau, no Rio Grande do Norte</strong>, radicado durante décadas no <strong>Rio de Janeiro</strong> e hoje residente em <strong>Fortaleza, Ceará</strong>, <strong>GMENDONÇA BARBOSA</strong> construiu uma obra literária plural que equilibra erudição clássica, suspense investigativo e crônica urbana.
+                        </p>
+                        <p>
+                            Com sólida formação em <strong>Letras (Português–Grego) pela Universidade do Estado do Rio de Janeiro (UERJ)</strong> e carreira militar como <strong>Coronel R/1 do Exército Brasileiro</strong>, traz para suas narrativas o rigor documental, o domínio da língua e o olhar estratégico sobre a história.
+                        </p>
+                        <p>
+                            É o criador do icônico investigador <strong>Coronel Roberto Ulisses Reyzig</strong> — protagonista de thrillers de espionagem, arqueologia e mistério como <em>Os Doze Trabalhos de Reyzig</em>, <em>Ataque Digital</em> e <em>O Código Maunier</em> — além de assinar a trilogia esotérica <em>As Crônicas do Quinto Oculto</em>, romances históricos, poesias Haycay inspiradas em Nietzsche e crônicas da boemia fortalezense.
+                        </p>
+                    </div>
+
+                    <!-- Links Oficiais -->
+                    <div class="space-y-2.5">
+                        <a href="https://sites.google.com/view/gmendoncabarbosa"
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 px-4 rounded-2xl bg-midnight-900 hover:bg-midnight-800 text-gold-300 font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                            <i class="ph ph-globe text-lg text-gold-400"></i>
+                            Site Oficial do Autor (Google Sites)
+                            <i class="ph ph-arrow-up-right text-sm"></i>
+                        </a>
+
+                        <a href="https://wa.me/5585989497099?text=Ol%C3%A1%2C%20GMENDON%C3%87A%20BARBOSA!%20Acessei%20seu%20aplicativo%20oficial%20e%20gostaria%20de%20falar%20sobre%20seus%20livros."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 px-4 rounded-2xl bg-[#1E8E3E] hover:bg-[#177532] text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                            <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                            WhatsApp Direto: (85) 98949-7099
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================== -->
+            <!-- ABA 4: SACOLA (PEDIDO DIRETO)          -->
+            <!-- ====================================== -->
+            <section id="view-sacola" class="tab-view hidden animate-fade-up px-4 pt-5 pb-8">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h2 class="font-serif text-xl font-bold text-midnight-900">Sacola de Pedidos</h2>
+                        <p class="text-[11px] text-ink/70">Encomenda direta de exemplares físicos com o autor</p>
+                    </div>
+                    <button id="clear-cart-btn" onclick="clearCart()" class="hidden text-xs text-red-700 hover:underline font-semibold">
+                        Limpar
+                    </button>
+                </div>
+
+                <!-- Lista de Itens -->
+                <div id="cart-items-container" class="space-y-2.5"></div>
+
+                <!-- Estado Vazio -->
+                <div id="empty-cart-state" class="bg-white rounded-3xl border border-ivory-200 p-7 text-center my-3 shadow-xs">
+                    <div class="w-14 h-14 rounded-full bg-ivory-100 text-midnight-800/40 flex items-center justify-center mx-auto mb-3">
+                        <i class="ph-duotone ph-books text-3xl"></i>
+                    </div>
+                    <h3 class="font-serif text-base font-bold text-midnight-900">Sua sacola está vazia</h3>
+                    <p class="text-xs text-ink/70 mt-1 max-w-xs mx-auto leading-relaxed">
+                        Você pode comprar imediatamente pelos links oficiais da <strong>UICLAP</strong> e <strong>Amazon</strong> ou adicionar títulos aqui para pedir <strong>exemplares autografados</strong> direto com o autor.
+                    </p>
+                    <button onclick="switchTab('catalogo')" class="mt-4 px-5 py-2.5 rounded-xl bg-midnight-900 text-gold-300 text-xs font-bold shadow hover:bg-midnight-800 transition">
+                        Explorar Catálogo (31)
+                    </button>
+                </div>
+
+                <!-- Painel de Fechamento WhatsApp -->
+                <div id="checkout-panel" class="hidden mt-4 space-y-3.5">
+                    <!-- Resumo de Valores -->
+                    <div class="bg-white p-4 rounded-2xl border border-ivory-200 shadow-xs space-y-2 text-xs">
+                        <div class="flex justify-between text-ink/80">
+                            <span>Exemplares selecionados (<span id="summary-count">0</span>)</span>
+                            <span id="summary-subtotal" class="font-bold text-midnight-900">R$ 0,00</span>
+                        </div>
+                        <div class="flex justify-between text-ink/65">
+                            <span>Frete (Correios / Entrega em Fortaleza)</span>
+                            <span>A combinar no WhatsApp</span>
+                        </div>
+                        <div class="border-t border-ivory-200 pt-2 flex justify-between items-center">
+                            <span class="font-bold text-sm text-midnight-900">Subtotal dos Livros</span>
+                            <span id="summary-total" class="font-serif text-xl font-bold text-midnight-900">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <!-- Formulário Leitor -->
+                    <div class="bg-white p-4 rounded-2xl border border-ivory-200 shadow-xs space-y-3">
+                        <h3 class="font-serif text-base font-bold text-midnight-900 flex items-center gap-1.5">
+                            <i class="ph-duotone ph-pen-nib text-gold-600 text-lg"></i> Dados do Leitor & Dedicatória
+                        </h3>
+
+                        <div>
+                            <label for="buyer-name" class="block text-[11px] font-bold text-midnight-900 mb-1">Nome Completo *</label>
+                            <input type="text" id="buyer-name" placeholder="Ex: Carlos Eduardo Almeida"
+                                   class="w-full px-3 py-2 rounded-xl bg-ivory-50 border border-ivory-300 text-xs text-ink focus:outline-none focus:border-gold-600">
+                        </div>
+
+                        <div>
+                            <label for="buyer-city" class="block text-[11px] font-bold text-midnight-900 mb-1">Cidade / UF e CEP *</label>
+                            <input type="text" id="buyer-city" placeholder="Ex: Fortaleza/CE - CEP 60115-000"
+                                   class="w-full px-3 py-2 rounded-xl bg-ivory-50 border border-ivory-300 text-xs text-ink focus:outline-none focus:border-gold-600">
+                        </div>
+
+                        <label class="flex items-center gap-2 pt-0.5 cursor-pointer select-none">
+                            <input type="checkbox" id="want-autograph" checked class="w-4 h-4 accent-amber-700 rounded">
+                            <span class="text-xs font-semibold text-midnight-900">Desejo receber com autógrafo do autor</span>
+                        </label>
+
+                        <div>
+                            <label for="buyer-dedication" class="block text-[11px] font-bold text-midnight-900 mb-1">Texto ou Nome para Dedicatória (opcional)</label>
+                            <input type="text" id="buyer-dedication" placeholder="Ex: Para Mariana, boa leitura!"
+                                   class="w-full px-3 py-2 rounded-xl bg-ivory-50 border border-ivory-300 text-xs text-ink focus:outline-none focus:border-gold-600">
+                        </div>
+                    </div>
+
+                    <!-- Botão Fechar Pedido WhatsApp -->
+                    <button onclick="checkoutWhatsApp()"
+                            class="w-full py-3.5 px-4 rounded-2xl bg-[#1E8E3E] hover:bg-[#177532] text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                        <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                        Enviar Pedido via WhatsApp
+                    </button>
+                    <p class="text-[10px] text-center text-ink/65">
+                        Atendimento direto pelo WhatsApp <strong>(85) 98949-7099</strong> com resumo formatado dos títulos.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ========================================== -->
+        <!-- BARRA INFERIOR FIXA (4 ABAS)               -->
+        <!-- ========================================== -->
+        <nav aria-label="Navegação principal" class="fixed bottom-0 left-0 right-0 z-30 max-w-[480px] mx-auto bg-white/95 backdrop-blur-md border-t border-ivory-200 shadow-nav bottom-nav-safe">
+            <div class="grid grid-cols-4 h-16">
+                <button onclick="switchTab('inicio')" data-tab="inicio" class="nav-btn active flex flex-col items-center justify-center gap-0.5 text-midnight-900 transition">
+                    <i class="ph-fill ph-house text-xl nav-icon text-gold-600"></i>
+                    <span class="text-[11px] font-bold">Início</span>
+                </button>
+
+                <button onclick="switchTab('catalogo')" data-tab="catalogo" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-ink/60 hover:text-midnight-900 transition">
+                    <i class="ph ph-books text-xl nav-icon"></i>
+                    <span class="text-[11px] font-medium">Catálogo (31)</span>
+                </button>
+
+                <button onclick="switchTab('autor')" data-tab="autor" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-ink/60 hover:text-midnight-900 transition">
+                    <i class="ph ph-feather text-xl nav-icon"></i>
+                    <span class="text-[11px] font-medium">Autor</span>
+                </button>
+
+                <button onclick="switchTab('sacola')" data-tab="sacola" class="nav-btn relative flex flex-col items-center justify-center gap-0.5 text-ink/60 hover:text-midnight-900 transition">
+                    <div class="relative">
+                        <i class="ph ph-shopping-bag text-xl nav-icon"></i>
+                        <span id="nav-cart-badge" class="hidden absolute -top-1.5 -right-2 bg-gold-400 text-midnight-950 text-[10px] font-extrabold min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center shadow-2xs">0</span>
+                    </div>
+                    <span class="text-[11px] font-medium">Sacola</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL DE DETALHES & LEITURA DO LIVRO       -->
+    <!-- ========================================== -->
+    <div id="book-detail-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-midnight-950/80 backdrop-blur-sm">
+        <div class="bg-ivory-50 w-full max-w-[480px] max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-fade-up">
+
+            <!-- Barra Superior do Modal -->
+            <div class="px-4 py-3 bg-white border-b border-ivory-200 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-1.5 min-w-0">
+                    <span id="modal-category-badge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-midnight-900 text-gold-300 truncate">Categoria</span>
+                    <span id="modal-dual-badge" class="hidden text-[10px] font-extrabold uppercase tracking-wider px-2 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 shrink-0">Amazon + UICLAP</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="modal-share-btn" class="w-8 h-8 rounded-full bg-ivory-100 hover:bg-ivory-200 flex items-center justify-center text-midnight-900 transition" title="Compartilhar livro">
+                        <i class="ph ph-share-network text-base"></i>
+                    </button>
+                    <button onclick="closeBookModal()" class="w-8 h-8 rounded-full bg-ivory-100 hover:bg-ivory-200 flex items-center justify-center text-midnight-900 transition" aria-label="Fechar">
+                        <i class="ph-bold ph-x text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conteúdo Rolável -->
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+                <!-- Capa + Metadados + Tabela de Preços -->
+                <div class="flex gap-3.5 items-start">
+                    <div id="modal-cover-box" onclick="toggleCoverZoom(this)" title="Toque para ampliar/reduzir a capa"
+                         class="w-32 sm:w-36 shrink-0 rounded-r-xl rounded-l-sm overflow-hidden shadow-book book-spine relative cursor-zoom-in transition-transform duration-300 origin-top-left"></div>
+
+                    <div class="flex-1 min-w-0">
+                        <p class="text-[10px] font-bold tracking-widest uppercase text-gold-600">GMENDONÇA BARBOSA</p>
+                        <h3 id="modal-book-title" class="font-serif text-lg sm:text-xl font-bold text-midnight-900 leading-snug mt-0.5">Título</h3>
+                        <p id="modal-book-subtitle" class="text-xs font-medium text-ink/75 italic mt-0.5 leading-snug">Subtítulo</p>
+
+                        <!-- Preços Oficiais -->
+                        <div class="mt-2.5 bg-white p-2.5 rounded-xl border border-ivory-200 space-y-1.5">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-semibold text-ink/70">Físico UICLAP</span>
+                                <span id="modal-uiclap-price" class="font-serif text-base font-bold text-midnight-900">R$ 0,00</span>
+                            </div>
+                            <div id="modal-amazon-price-row" class="hidden pt-1.5 border-t border-ivory-200 flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-bold text-amber-800">Kindle / Amazon</span>
+                                <span id="modal-amazon-price" class="font-serif text-base font-bold text-amber-700">R$ 0,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botões de Compra Direta -->
+                <div class="space-y-2">
+                    <a id="modal-uiclap-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3.5 px-4 rounded-xl bg-midnight-900 hover:bg-midnight-800 text-gold-300 font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                        <i class="ph-bold ph-book-bookmark text-lg text-gold-400"></i>
+                        <span id="modal-uiclap-btn-text">Comprar na UICLAP (R$ 0,00)</span>
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                    </a>
+
+                    <a id="modal-amazon-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="hidden w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-midnight-950 font-extrabold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                        <i class="ph-bold ph-shopping-cart text-lg"></i>
+                        <span id="modal-amazon-btn-text">Comprar na Amazon (R$ 0,00)</span>
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                    </a>
+
+                    <button id="modal-add-bag-btn"
+                            class="w-full py-3 px-4 rounded-xl bg-white hover:bg-ivory-100 border border-ivory-300 text-midnight-900 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+                        <i class="ph-bold ph-plus-circle text-base text-gold-600"></i>
+                        + Sacola (Exemplar Autografado com o Autor)
+                    </button>
+                </div>
+
+                <!-- Sinopse -->
+                <div class="bg-white p-3.5 rounded-2xl border border-ivory-200">
+                    <h4 class="font-serif text-sm font-bold text-midnight-900 mb-1">Sinopse da Obra</h4>
+                    <p id="modal-book-synopsis" class="text-xs text-ink/85 leading-relaxed"></p>
+                </div>
+
+                <!-- Leitor de Trecho Exclusivo com Ajuste de Fonte (A- / A+) -->
+                <div class="bg-ivory-100 p-4 rounded-2xl border border-ivory-300/80">
+                    <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-ivory-300/60">
+                        <span class="text-xs font-bold text-midnight-900 flex items-center gap-1.5">
+                            <i class="ph-duotone ph-quotes text-gold-600 text-lg"></i> Trecho Exclusivo
+                        </span>
+                        <div class="flex items-center gap-1 bg-white border border-ivory-300 rounded-lg p-0.5">
+                            <button onclick="adjustExcerptFont(-1)" aria-label="Diminuir fonte" class="w-7 h-6 flex items-center justify-center text-[11px] font-bold text-midnight-900 hover:bg-ivory-100 rounded">A-</button>
+                            <span class="w-[1px] h-3.5 bg-ivory-300"></span>
+                            <button onclick="adjustExcerptFont(1)" aria-label="Aumentar fonte" class="w-7 h-6 flex items-center justify-center text-xs font-bold text-midnight-900 hover:bg-ivory-100 rounded">A+</button>
+                        </div>
+                    </div>
+                    <p id="modal-book-excerpt" class="font-editorial text-base leading-relaxed text-midnight-950 italic"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TOAST DE FEEDBACK                          -->
+    <!-- ========================================== -->
+    <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+        <div class="bg-midnight-900 text-ivory-50 border border-gold-400/40 px-4 py-2 rounded-full shadow-xl flex items-center gap-2 text-xs font-semibold whitespace-nowrap">
+            <i id="toast-icon" class="ph-fill ph-check-circle text-gold-400 text-base"></i>
+            <span id="toast-msg">Ação concluída</span>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT: CATÁLOGO 31 OBRAS & LÓGICA PWA -->
+    <!-- ========================================== -->
+    <script>
+        // ============================================================
+        // 1. DADOS OFICIAIS DOS 31 LIVROS (ENDEREÇOS DOS LIVROS INTERNET.docx)
+        // ============================================================
+        const BOOKS = [
+            {
+                id: 'ua214731',
+                title: 'A CHAVE DE PEDRA',
+                subtitle: 'As Crônicas do Quinto Oculto — Livro II',
+                category: 'Suspense & Mistério',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua214731',
+                uiclapPrice: 32.97,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'A CHAVE DE PEDRA.jpg',
+                theme: { bg1: '#18202C', bg2: '#2C3A4E', accent: '#D4A853', motif: 'key' },
+                synopsis: 'Segundo volume da saga "As Crônicas do Quinto Oculto". Entre Ouro Preto, a Bacia do Rio das Velhas e São Miguel das Missões, uma chave talhada em pedra guarda segredos ancestrais capazes de reescrever a história.',
+                excerpt: '“A pedra não fora talhada para adornar palácios, mas para trancar aquilo que os antigos sabiam que o homem moderno jamais deveria despertar.”'
+            },
+            {
+                id: 'ua219436',
+                title: 'A ILUSÃO DO ÚNICO (POESIAS HAYCAY)',
+                subtitle: 'Inspirado na Filosofia de Nietzsche',
+                category: 'Poesia & Filosofia',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua219436',
+                uiclapPrice: 33.11,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'A ILUSÃO DO ÚNICO.jpg',
+                theme: { bg1: '#151518', bg2: '#27272C', accent: '#D4A853', motif: 'lotus' },
+                synopsis: 'Coletânea poética em formato Haycay dialogando com a filosofia de Friedrich Nietzsche. Versos breves e densos sobre o eterno retorno, a natureza humana e a ilusão da individualidade.',
+                excerpt: '“No espelho d’água / uma folha cai sem som — / o rio segue inteiro.”'
+            },
+            {
+                id: 'ua221720',
+                title: 'A MARCHA DOS ESPELHOS',
+                subtitle: 'O Código de Brás Taveira',
+                category: 'Ficção Histórica',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua221720',
+                uiclapPrice: 36.97,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'A MARCHA DOS ESPELHOS.jpg',
+                theme: { bg1: '#0B132B', bg2: '#1C2E52', accent: '#D4A853', motif: 'mirrors' },
+                synopsis: 'Um manuscrito antigo e o enigmático código de Brás Taveira desencadeiam uma investigação histórica repleta de reflexos ocultos, onde cada pista revela uma verdade inesperada.',
+                excerpt: '“Todo espelho devolve uma imagem invertida; o verdadeiro perigo começa quando o reflexo passa a agir um segundo antes de quem o observa.”'
+            },
+            {
+                id: 'ua224758',
+                title: 'A ÚLTIMA CARTADA DE ZULMIRO',
+                subtitle: 'O Segredo do H.M.S. Cygnet entre Curitiba e a Ilha da Trindade',
+                category: 'Ficção Histórica',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua224758',
+                uiclapPrice: 32.08,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'A ÚLTIMA CARTADA DE ZULMIRO.jpg',
+                theme: { bg1: '#2A1216', bg2: '#4A1F26', accent: '#D4A853', motif: 'compass' },
+                synopsis: 'Inspirado na lendária história do pirata Zulmiro e do navio britânico H.M.S. Cygnet, uma jornada fascinante conecta Curitiba às falésias da remota Ilha da Trindade.',
+                excerpt: '“Entre o mapa selado em lacre vermelho e o diário de bordo de 1839, Zulmiro preparou uma última cartada que desafiaria caçadores por gerações.”'
+            },
+            {
+                id: 'ua221836',
+                title: 'AS ALVES',
+                subtitle: 'Retratos humanos entre o sertão e a cidade',
+                category: 'Drama & Sociedade',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua221836',
+                uiclapPrice: 37.86,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'AS ALVES.jpg',
+                theme: { bg1: '#2B1B2D', bg2: '#4A2B4E', accent: '#E8C984', motif: 'ornament' },
+                synopsis: 'Um retrato humano comovente sobre três mulheres ligadas pelo sangue e pela resistência, atravessando as transformações sociais entre o sertão e a cidade grande.',
+                excerpt: '“Sob o sol implacável e os trilhos da memória, cada uma das Alves carregava na bagagem o silêncio e a coragem de sua própria travessia.”'
+            },
+            {
+                id: 'ua226393',
+                title: 'AS MINAS DE PRATA DE MORIBECA',
+                subtitle: 'O Segredo de Alencar e a Prata que Não se Quinta',
+                category: 'Ficção Histórica',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua226393',
+                uiclapPrice: 32.97,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'AS MINAS DE PRATA DE MORIBECA.jpg',
+                theme: { bg1: '#18222F', bg2: '#2B3A4E', accent: '#E2E8F0', motif: 'peaks' },
+                synopsis: 'Romance histórico-policial que mergulha no enigma colonial de Belchior Dias Moribeca, nas pistas literárias de José de Alencar e no tesouro que jamais foi quintado pela Coroa.',
+                excerpt: '“Moribeca levou para o túmulo o segredo que fizera tremer emissários da Coroa: diziam que a prata aflorava sob o luar como um rio petrificado.”'
+            },
+            {
+                id: 'ua208299',
+                title: 'ATAQUE DIGITAL',
+                subtitle: 'Reyzig em Perigo',
+                category: 'Série Reyzig',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua208299',
+                uiclapPrice: 37.55,
+                amazonUrl: 'https://www.amazon.com.br/dp/B0HLQBXLVD',
+                amazonPrice: 25.89,
+                coverFile: 'ATAQUE DIGITAL.jpg',
+                theme: { bg1: '#071924', bg2: '#0F354A', accent: '#38BDF8', motif: 'cyber' },
+                synopsis: 'Na orla de Fortaleza e no submundo das redes globais, uma ofensiva cibernética coloca o Coronel Roberto Ulisses Reyzig na linha de fogo em uma corrida contra o relógio.',
+                excerpt: '“Não houve explosões nem tropas na fronteira; a invasão começou com uma única linha de código cruzando servidores às três da manhã.”'
+            },
+            {
+                id: 'ua209550',
+                title: 'BAR FLÓRIDA: O SEGREDO DE 62',
+                subtitle: 'Boêmia e mistério na inauguração de 1962',
+                category: 'Ficção Histórica',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua209550',
+                uiclapPrice: 36.97,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'BAR FLÓRIDA.jpg',
+                theme: { bg1: '#1E1916', bg2: '#3B3028', accent: '#D4A853', motif: 'cup' },
+                synopsis: 'Uma narrativa que entrelaça a tradicional boemia do Bar Flórida, seus frequentadores ilustres e a tensão de uma descoberta oculta desde o ano de sua inauguração em 1962.',
+                excerpt: '“Nas mesas do Bar Flórida, entre um café e outro, decidiam-se rumos que jamais sairiam nas manchetes dos jornais do dia seguinte.”'
+            },
+            {
+                id: 'ua200217',
+                title: 'CRÔNICAS ARRETADAS',
+                subtitle: 'No Bar do Chiquinho',
+                category: 'Crônicas & Humor',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua200217',
+                uiclapPrice: 37.40,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'CRÔNICAS ARRETADAS.jpg',
+                theme: { bg1: '#0E2942', bg2: '#1B4965', accent: '#D4A853', motif: 'sun' },
+                synopsis: 'Crônicas vibrantes e bem-humoradas ambientadas nas mesas do Bar do Chiquinho, celebrando a criatividade popular, os personagens urbanos e a alma de Fortaleza.',
+                excerpt: '“No Ceará, até o imprevisto ganha apelido carinhoso e vira história boa de contar na calçada antes mesmo de o sol se pôr.”'
+            },
+            {
+                id: 'ua206221',
+                title: 'CRÔNICAS CHIBATEADAS',
+                subtitle: 'Humor irreverente e cotidiano',
+                category: 'Crônicas & Humor',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua206221',
+                uiclapPrice: 37.99,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'CRÔNICAS CHIBATEADAS.jpg',
+                theme: { bg1: '#2B1511', bg2: '#522820', accent: '#D4A853', motif: 'quill' },
+                synopsis: 'Textos afiados, irônicos e espirituosos que observam costumes, contradições sociais e cenas do cotidiano com o humor inteligente característico do autor.',
+                excerpt: '“Com a pena molhada na ironia fina, o cronista observa o desfile diário das vaidades humanas sem perder a ternura nem a graça.”'
+            },
+            {
+                id: 'ua216770',
+                title: 'CRÔNICAS DA CASA BRANCA',
+                subtitle: 'Histórias da boêmia de Fortaleza',
+                category: 'Crônicas & Humor',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua216770',
+                uiclapPrice: 31.64,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'CRÔNICAS DA CASA BRANCA.jpg',
+                theme: { bg1: '#121E36', bg2: '#243B66', accent: '#D4A853', motif: 'columns' },
+                synopsis: 'Encontros noturnos, risos, memória afetiva e crônicas do cotidiano cultural de Fortaleza reunidos sob as luzes acolhedoras da tradicional boemia cearense.',
+                excerpt: '“Quando as luzes se acendem ao entardecer e as mesas ocupam a calçada, cada conversa torna-se capítulo vivo da cidade.”'
+            },
+            {
+                id: 'ua195960',
+                title: 'CRÔNICAS DO BAR DO CHIQUINHO',
+                subtitle: 'Causos da Praia de Iracema e Mercado dos Pinhões',
+                category: 'Crônicas & Humor',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua195960',
+                uiclapPrice: 38.63,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'CRÔNICAS DO BAR DO CHIQUINHO.jpg',
+                theme: { bg1: '#1A242B', bg2: '#314559', accent: '#D4A853', motif: 'cup' },
+                synopsis: 'Um tributo literário aos encontros memoráveis entre a Praia de Iracema e o Mercado dos Pinhões, eternizando diálogos e personagens inesquecíveis do Bar do Chiquinho.',
+                excerpt: '“No Bar do Chiquinho, entre um brinde gelado e uma tirada genial, poetas, coronéis e boêmios resolviam os mistérios do universo antes da saideira.”'
+            },
+            {
+                id: 'ua199730',
+                title: 'DAY TRADE: MANUAL',
+                subtitle: 'Guia estratégico e disciplina operacional',
+                category: 'Finanças & Estratégia',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua199730',
+                uiclapPrice: 32.10,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'DAY TRADE MANUAL.jpg',
+                theme: { bg1: '#091E19', bg2: '#133B32', accent: '#34D399', motif: 'chart' },
+                synopsis: 'Manual direto e disciplinado sobre leitura gráfica, gerenciamento de risco, controle emocional e estratégia operacional para quem atua no mercado financeiro.',
+                excerpt: '“No mercado financeiro, a disciplina estratégica vale mais do que a euforia de um único pregão: proteger o capital é sempre a primeira vitória.”'
+            },
+            {
+                id: 'ua208370',
+                title: 'DIGITAL ATTACK (INGLÊS)',
+                subtitle: 'Colonel Reyzig Thriller — English Edition',
+                category: 'Edições em Inglês',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua208370',
+                uiclapPrice: 38.00,
+                amazonUrl: 'https://www.amazon.com.br/dp/B0HLQ88SPF',
+                amazonPrice: 25.89,
+                coverFile: 'DIGITAL ATTACK.jpg',
+                theme: { bg1: '#071924', bg2: '#103747', accent: '#E8C984', motif: 'cyber' },
+                synopsis: 'English edition of the high-stakes techno-thriller "Ataque Digital". When invisible algorithms become weapons, Colonel Reyzig faces a silent war threatening global security.',
+                excerpt: '“There were no sirens at the border; the digital offensive began with a single silent breach at 3:00 AM.”'
+            },
+            {
+                id: 'ua212656',
+                title: 'MARGARETE',
+                subtitle: 'Romance e superação humana',
+                category: 'Drama & Sociedade',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua212656',
+                uiclapPrice: 37.56,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'MARGARETE.jpg',
+                theme: { bg1: '#291721', bg2: '#4A273B', accent: '#E8C984', motif: 'ornament' },
+                synopsis: 'Uma narrativa envolvente e sensível sobre a trajetória de Margarete, suas escolhas diante do destino, paixões marcantes e a força da superação.',
+                excerpt: '“Margarete guardava no olhar a serenidade de quem atravessou tempestades sem jamais abrir mão de sua própria essência.”'
+            },
+            {
+                id: 'ua216143',
+                title: 'O ABISMO DE SANTA ROSA',
+                subtitle: 'Expedição submarina e tesouro submerso',
+                category: 'Suspense & Mistério',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua216143',
+                uiclapPrice: 36.93,
+                amazonUrl: 'https://www.amazon.com.br/dp/B0HP6DTQFN',
+                amazonPrice: 14.91,
+                coverFile: 'O ABISMO DE SANTA ROSA.jpg',
+                theme: { bg1: '#081B24', bg2: '#123B4D', accent: '#38BDF8', motif: 'waves' },
+                synopsis: 'Nas profundezas abissais onde repousam destroços de antigos galeões, uma expedição submarina revela tesouros submersos e segredos guardados pelo oceano.',
+                excerpt: '“Os holofotes do submersível rasgaram a escuridão abissal revelando o casco centenário e os canhões silenciosos guardando o ouro submerso.”'
+            },
+            {
+                id: 'ua195762',
+                title: 'O ARQUITETO DO CAOS',
+                subtitle: 'Conspiração e simbolismo oculto',
+                category: 'Suspense & Mistério',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua195762',
+                uiclapPrice: 29.15,
+                amazonUrl: 'https://www.amazon.com.br/dp/B0GLQXBTV2',
+                amazonPrice: 15.20,
+                coverFile: 'O ARQUITETO DO CAOS.jpg',
+                theme: { bg1: '#1E0C12', bg2: '#3D1520', accent: '#D4A853', motif: 'labyrinth' },
+                synopsis: 'Por trás de crises aparentemente desconexas esconde-se uma mente calculista guiada por símbolos herméticos e estratégias de manipulação.',
+                excerpt: '“O caos verdadeiro nunca é fruto do acaso; para que uma estrutura inteira desabe ao mesmo tempo, alguém calculou cada ponto de ruptura.”'
+            },
+            {
+                id: 'ua214725',
+                title: 'O ASTROLÁBIO DE PRATA',
+                subtitle: 'As Crônicas do Quinto Oculto — Livro I',
+                category: 'Suspense & Mistério',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua214725',
+                uiclapPrice: 33.56,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'O ASTROLÁBIO DE PRATA.jpg',
+                theme: { bg1: '#0C2036', bg2: '#1B3A5C', accent: '#E2E8F0', motif: 'compass' },
+                synopsis: 'Livro inaugural de "As Crônicas do Quinto Oculto". De Fortaleza à Ilha da Queimada Grande e à Chapada Diamantina, um instrumento ancestral revela coordenadas proibidas.',
+                excerpt: '“Alinhado às estrelas do hemisfério sul, o astrolábio revelava uma rota que nenhum mapa oficial ousara traçar.”'
+            },
+            {
+                id: 'ua214743',
+                title: 'O CÓDICE DAS SELVAS',
+                subtitle: 'Mistérios da Amazônia',
+                category: 'Série Reyzig',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua214743',
+                uiclapPrice: 32.68,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'O CÓDICE DAS SELVAS.jpg',
+                theme: { bg1: '#0A2317', bg2: '#17422D', accent: '#D4A853', motif: 'shield' },
+                synopsis: 'Na imensidão da floresta amazônica, um manuscrito perdido aponta para civilizações esquecidas. O Coronel Reyzig enfrenta perigos naturais e adversários implacáveis.',
+                excerpt: '“Sob o dossel fechado da floresta, o códice resistira aos séculos esperando alguém capaz de ler além dos símbolos gravados em sua capa.”'
+            },
+            {
+                id: 'ua213274',
+                title: 'O CÓDIGO MAUNIER',
+                subtitle: 'Enigmas arquitetônicos em Fortaleza',
+                category: 'Série Reyzig',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua213274',
+                uiclapPrice: 32.48,
+                amazonUrl: 'https://www.amazon.com.br/dp/B0HNDNRBTC',
+                amazonPrice: 25.00,
+                coverFile: 'O CÓDIGO MAUNIER.jpg',
+                theme: { bg1: '#121927', bg2: '#25324C', accent: '#D4A853', motif: 'columns' },
+                synopsis: 'Entre as torres góticas e a arquitetura histórica de Fortaleza, pistas cifradas conduzem a uma conspiração centenária decifrada pelo Coronel Reyzig.',
+                excerpt: '“Cada proporção geométrica gravada na pedra não era simples ornamento arquitetônico, mas a coordenada exata de um segredo oculto.”'
+            },
+            {
+                id: 'ua215852',
+                title: 'O FEIXE DE COLARES',
+                subtitle: 'A Terceira Via da Operação Prato',
+                category: 'Série Reyzig',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua215852',
+                uiclapPrice: 36.08,
+                amazonUrl: 'https://www.amazon.com.br/dp/B0HP7471QK',
+                amazonPrice: 14.96,
+                coverFile: 'O FEIXE DE COLARES.jpg',
+                theme: { bg1: '#0B132B', bg2: '#1B3452', accent: '#38BDF8', motif: 'eclipse' },
+                synopsis: 'Inspirado nos enigmas da Baía de Marajó e da Ilha de Colares no Pará, este romance investigativo apresenta uma visão surpreendente sobre a célebre Operação Prato.',
+                excerpt: '“Os relatos dos pescadores de Colares e os registros confidenciais da Baía de Marajó apontavam para fenômenos que desafiavam qualquer explicação oficial.”'
+            },
+            {
+                id: 'ua214678',
+                title: 'O MISTÉRIO DA GALINHA CHOCA',
+                subtitle: 'Enigmas no sertão de Quixadá',
+                category: 'Série Reyzig',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua214678',
+                uiclapPrice: 29.79,
+                amazonUrl: 'https://www.amazon.com.br/dp/B0H27GXLQY',
+                amazonPrice: 15.20,
+                coverFile: 'O MISTÉRIO DA GALINHA CHOCA.jpg',
+                theme: { bg1: '#2A2011', bg2: '#4A381D', accent: '#D4A853', motif: 'peaks' },
+                synopsis: 'Ambientado aos pés do icônico monólito de Quixadá, no sertão central cearense, combina mistério regional, inteligência investigativa e o humor saboroso do interior.',
+                excerpt: '“À sombra da Pedra da Galinha Choca, em Quixadá, nenhum mistério passa despercebido pela sabedoria bem-humorada dos moradores.”'
+            },
+            {
+                id: 'ua215443',
+                title: 'O MORRO DO CASTELO',
+                subtitle: 'Segredos históricos do Rio de Janeiro',
+                category: 'Ficção Histórica',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua215443',
+                uiclapPrice: 37.41,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'O MORRO DO CASTELO.jpg',
+                theme: { bg1: '#231914', bg2: '#423026', accent: '#D4A853', motif: 'columns' },
+                synopsis: 'As galerias subterrâneas, os tesouros jesuíticos e a memória do histórico Morro do Castelo, berço da cidade do Rio de Janeiro, servem de cenário para esta trama.',
+                excerpt: '“Antes de o morro ser arrasado, suas galerias subterrâneas guardavam histórias que a própria cidade do Rio de Janeiro preferiu silenciar.”'
+            },
+            {
+                id: 'ua215092',
+                title: 'O OFTALMOLOGISTA',
+                subtitle: 'Suspense psicológico',
+                category: 'Suspense & Mistério',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua215092',
+                uiclapPrice: 28.83,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'O OFTALMOLOGISTA.jpg',
+                theme: { bg1: '#102027', bg2: '#223A45', accent: '#D4A853', motif: 'eclipse' },
+                synopsis: 'Um médico especialista em devolver a nitidez ao olhar humano acaba testemunhando um detalhe oculto que transforma sua vida em um tenso jogo psicológico.',
+                excerpt: '“Ele passara a vida devolvendo a nitidez ao olhar alheio, até o dia em que enxergou nítido demais aquilo que ninguém deveria ver.”'
+            },
+            {
+                id: 'ua222537',
+                title: 'O OURO DO CORSÁRIO CAVENDISH',
+                subtitle: 'A rota oculta dos piratas no litoral',
+                category: 'Ficção Histórica',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua222537',
+                uiclapPrice: 34.45,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'O OURO DO CORSÁRIO CAVENDISH.jpg',
+                theme: { bg1: '#1A1412', bg2: '#3D2B1F', accent: '#D4A853', motif: 'compass' },
+                synopsis: 'No século XVI, o corsário inglês Thomas Cavendish saqueou vilas no litoral brasileiro antes de desaparecer. Séculos depois, cartas náuticas desencadeiam uma caçada eletrizante.',
+                excerpt: '“As velas negras surgiram no horizonte antes que os sinos tocassem; Cavendish sabia que o verdadeiro tesouro precisava ser ocultado em terra firme.”'
+            },
+            {
+                id: 'ua213004',
+                title: 'O PACTO DE SIÃO',
+                subtitle: 'Trama internacional e sociedades secretas',
+                category: 'Suspense & Mistério',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua213004',
+                uiclapPrice: 45.41,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'O PACTO DE SIÃO.jpg',
+                theme: { bg1: '#181426', bg2: '#2F274A', accent: '#D4A853', motif: 'labyrinth' },
+                synopsis: 'Sociedades secretas, alianças centenárias e enigmas geopolíticos convergem em uma trama densa de simbolismo histórico e investigação internacional.',
+                excerpt: '“Firmado longe dos olhos públicos, o pacto atravessara impérios e revoluções mantendo intacta sua cláusula mais perigosa.”'
+            },
+            {
+                id: 'ua214712',
+                title: 'O QUINTO OCULTO (TRILOGIA)',
+                subtitle: 'Edição completa reunida',
+                category: 'Suspense & Mistério',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua214712',
+                uiclapPrice: 66.16,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'O QUINTO OCULTO.jpg',
+                theme: { bg1: '#0B132B', bg2: '#231942', accent: '#E8C984', motif: 'eclipse' },
+                synopsis: 'Edição especial reunindo a trilogia completa! Uma jornada épica por segredos milenares, relíquias históricas e revelações que desafiam a história oficial.',
+                excerpt: '“Quatro elementos eram conhecidos por todos; mas apenas quem decifrasse o quinto elemento oculto compreenderia a arquitetura inteira do enigma.”'
+            },
+            {
+                id: 'ua219487',
+                title: 'OS DOZE TRABALHOS DE REYZIG',
+                subtitle: 'Missões do Coronel Roberto Ulisses Reyzig',
+                category: 'Série Reyzig',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua219487',
+                uiclapPrice: 34.60,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'OS DOZE TRABALHOS DE REYZIG.jpg',
+                theme: { bg1: '#0B132B', bg2: '#1C2947', accent: '#D4A853', motif: 'shield' },
+                synopsis: 'Inspirado na estrutura épica dos doze trabalhos clássicos, acompanha o Coronel Roberto Ulisses Reyzig em doze missões de inteligência, estratégia e alto risco.',
+                excerpt: '“— Doze dossiês, Coronel Reyzig — disse o interlocutor, baixando a voz. — Nenhum deles consta nos arquivos oficiais.”'
+            },
+            {
+                id: 'ua213546',
+                title: 'THE CODE MAUNIER (INGLÊS)',
+                subtitle: 'International Mystery Edition',
+                category: 'Edições em Inglês',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua213546',
+                uiclapPrice: 33.27,
+                amazonUrl: 'https://www.amazon.com.br/dp/B0HNDQ53YJ',
+                amazonPrice: 15.99,
+                coverFile: 'THE CODE MAUNIER.jpg',
+                theme: { bg1: '#121927', bg2: '#293852', accent: '#E8C984', motif: 'columns' },
+                synopsis: 'English edition of "O Código Maunier". Architectural ciphers, classified archives, and an international conspiracy collide in Fortaleza.',
+                excerpt: '“Every geometric proportion carved in stone was not mere ornament, but the exact coordinate of a buried secret.”'
+            },
+            {
+                id: 'ua214298',
+                title: 'ULISSES E CIRCE',
+                subtitle: 'A Ilha de Âmbar e Sal',
+                category: 'Ficção Histórica',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua214298',
+                uiclapPrice: 42.75,
+                amazonUrl: null,
+                amazonPrice: null,
+                coverFile: 'ULISSES E CIRCE.jpg',
+                theme: { bg1: '#0D324D', bg2: '#1B5E7A', accent: '#D4A853', motif: 'waves' },
+                synopsis: 'Com a erudição de um licenciado em Grego Clássico pela UERJ, GMENDONÇA BARBOSA recria o encontro mítico entre o astuto Ulisses e a feiticeira Circe na ilha de Eana.',
+                excerpt: '“O mar Egeu guardava uma cor de vinho escuro quando a proa feriu as águas mornas da ilha de Circe, onde nem toda batalha se vence com o bronze da espada.”'
+            },
+            {
+                id: 'ua221967',
+                title: 'ULISSES E CIRCE (INGLÊS)',
+                subtitle: 'The Island of Amber and Salt',
+                category: 'Edições em Inglês',
+                uiclapUrl: 'https://loja.uiclap.com/titulo/ua221967',
+                uiclapPrice: 34.90,
+                amazonUrl: 'https://www.amazon.com.br/dp/B0HR633KGW',
+                amazonPrice: 27.55,
+                coverFile: 'ULISSES E CIRCE INGLÊS.jpg',
+                theme: { bg1: '#0D324D', bg2: '#1E6B8C', accent: '#E8C984', motif: 'waves' },
+                synopsis: 'English edition of "Ulisses e Circe: A Ilha de Âmbar e Sal". A lyrical and erudite retelling of the Homeric encounter between Odysseus and the enchantress Circe.',
+                excerpt: '“The Aegean Sea held the color of dark wine as the prow cut through the warm waters surrounding Circe’s enchanted island.”'
+            }
+        ];
+
+        // ============================================================
+        // 2. ESTADO DO APLICATIVO
+        // ============================================================
+        let cart = JSON.parse(localStorage.getItem('gmb_sacola_v4')) || [];
+        let activeFilter = 'Todos';
+        let excerptFontSize = 16;
+
+        // ============================================================
+        // 3. CARREGAMENTO INTELIGENTE DE CAPAS (.jpg -> .jpeg -> SVG)
+        // ============================================================
+        function renderBookCoverHTML(book, uidSuffix = 'card', showBadge = true) {
+            const jpgPath = encodeURI(`capas/${book.coverFile}`);
+            const jpegFile = book.coverFile.replace(/\.jpg$/i, '.jpeg');
+            const jpegPath = encodeURI(`capas/${jpegFile}`);
+            const fallbackSVG = generateBookCoverSVG(book, uidSuffix);
+            const hasAmazon = Boolean(book.amazonUrl);
+
+            return `
+                <div class="relative w-full aspect-[2/3] bg-midnight-900 overflow-hidden select-none">
+                    ${showBadge && hasAmazon ? `
+                        <span class="absolute top-2 right-2 z-20 px-1.5 py-0.5 rounded bg-midnight-950/90 border border-gold-400/70 text-gold-300 text-[8px] font-extrabold uppercase tracking-wider shadow">
+                            Amazon + UICLAP
+                        </span>
+                    ` : ''}
+                    <img src="${jpgPath}"
+                         alt="Capa do livro ${escapeHTML(book.title)} — GMENDONÇA BARBOSA"
+                         loading="lazy"
+                         data-jpeg="${jpegPath}"
+                         onerror="handleCoverError(this)"
+                         class="w-full h-full object-cover block transition-transform duration-300">
+                    <div class="cover-fallback hidden w-full h-full">
+                        ${fallbackSVG}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleCoverError(img) {
+            if (!img.dataset.triedJpeg && img.dataset.jpeg && img.getAttribute('src') !== img.dataset.jpeg) {
+                img.dataset.triedJpeg = 'true';
+                img.src = img.dataset.jpeg;
+                return;
+            }
+            img.style.display = 'none';
+            const fallbackDiv = img.nextElementSibling;
+            if (fallbackDiv) fallbackDiv.classList.remove('hidden');
+        }
+
+        function generateBookCoverSVG(book, uidSuffix = 'card') {
+            const { bg1, bg2, accent, motif } = book.theme;
+            const uid = `${book.id}-${uidSuffix}`;
+
+            let emblem = '';
+            switch (motif) {
+                case 'shield':
+                    emblem = `<path d="M100 112 L124 121 V139 C124 154 100 165 100 165 C100 165 76 154 76 139 V121 Z" stroke="${accent}" stroke-width="1.8" fill="${accent}" fill-opacity="0.16"/>
+                              <polygon points="100,124 103,132 111,132 105,137 107,145 100,140 93,145 95,137 89,132 97,132" fill="${accent}"/>`;
+                    break;
+                case 'compass':
+                    emblem = `<circle cx="100" cy="138" r="24" stroke="${accent}" stroke-width="1.2" stroke-opacity="0.6" fill="none"/>
+                              <polygon points="100,110 105,133 128,138 105,143 100,166 95,143 72,138 95,133" fill="${accent}" fill-opacity="0.85"/>`;
+                    break;
+                case 'waves':
+                    emblem = `<path d="M64 132 Q100 148 136 132" stroke="${accent}" stroke-width="2" fill="none"/>
+                              <path d="M100 112 V140 M100 114 L120 128 L100 130 Z" fill="${accent}" fill-opacity="0.8"/>
+                              <path d="M56 150 Q78 143 100 150 T144 150" stroke="${accent}" stroke-width="1.5" fill="none"/>`;
+                    break;
+                case 'key':
+                    emblem = `<circle cx="100" cy="124" r="11" stroke="${accent}" stroke-width="2" fill="none"/>
+                              <path d="M100 135 V164 M100 152 H110 M100 160 H108" stroke="${accent}" stroke-width="2" fill="none"/>`;
+                    break;
+                case 'cyber':
+                    emblem = `<rect x="78" y="118" width="44" height="38" rx="6" stroke="${accent}" stroke-width="1.6" fill="${accent}" fill-opacity="0.1"/>
+                              <circle cx="100" cy="137" r="7" fill="${accent}"/>
+                              <path d="M64 137 H78 M122 137 H136 M100 106 V118 M100 156 V168" stroke="${accent}" stroke-width="1.4"/>`;
+                    break;
+                case 'sun':
+                    emblem = `<circle cx="100" cy="136" r="15" fill="${accent}" fill-opacity="0.75"/>
+                              <circle cx="100" cy="136" r="23" stroke="${accent}" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+                              <path d="M52 154 Q80 148 100 154 T148 154" stroke="${accent}" stroke-width="1.8" fill="none"/>`;
+                    break;
+                case 'cup':
+                    emblem = `<path d="M82 124 H118 L113 152 H87 Z" stroke="${accent}" stroke-width="1.8" fill="${accent}" fill-opacity="0.2"/>
+                              <path d="M90 114 Q93 108 90 104 M100 114 Q103 108 100 104 M110 114 Q113 108 110 104" stroke="${accent}" stroke-width="1.3" fill="none"/>`;
+                    break;
+                case 'peaks':
+                    emblem = `<polygon points="58,158 88,118 116,158" stroke="${accent}" stroke-width="1.6" fill="${accent}" fill-opacity="0.16"/>
+                              <polygon points="88,158 115,124 142,158" stroke="${accent}" stroke-width="1.6" fill="${accent}" fill-opacity="0.28"/>`;
+                    break;
+                case 'mirrors':
+                    emblem = `<rect x="78" y="114" width="24" height="42" rx="12" stroke="${accent}" stroke-width="1.6" fill="none"/>
+                              <rect x="98" y="120" width="24" height="42" rx="12" stroke="${accent}" stroke-width="1.6" fill="${accent}" fill-opacity="0.2"/>`;
+                    break;
+                case 'labyrinth':
+                    emblem = `<circle cx="100" cy="138" r="24" stroke="${accent}" stroke-width="1.6" stroke-dasharray="36 10" fill="none"/>
+                              <circle cx="100" cy="138" r="15" stroke="${accent}" stroke-width="1.6" stroke-dasharray="22 8" fill="none"/>
+                              <circle cx="100" cy="138" r="6" fill="${accent}"/>`;
+                    break;
+                case 'eclipse':
+                    emblem = `<circle cx="93" cy="138" r="18" stroke="${accent}" stroke-width="1.8" fill="none"/>
+                              <circle cx="107" cy="138" r="18" fill="${accent}" fill-opacity="0.38"/>`;
+                    break;
+                case 'chart':
+                    emblem = `<polyline points="68,156 88,140 104,146 132,118" stroke="${accent}" stroke-width="2.2" fill="none"/>
+                              <polygon points="132,118 122,119 131,128" fill="${accent}"/>`;
+                    break;
+                case 'lotus':
+                    emblem = `<path d="M100 114 C110 130 110 148 100 160 C90 148 90 130 100 114 Z" fill="${accent}" fill-opacity="0.5"/>
+                              <path d="M100 160 C82 152 74 136 80 124 C90 132 96 146 100 160 Z" stroke="${accent}" stroke-width="1.4" fill="none"/>
+                              <path d="M100 160 C118 152 126 136 120 124 C110 132 104 146 100 160 Z" stroke="${accent}" stroke-width="1.4" fill="none"/>`;
+                    break;
+                case 'columns':
+                    emblem = `<path d="M72 122 L100 110 L128 122 Z" stroke="${accent}" stroke-width="1.6" fill="${accent}" fill-opacity="0.2"/>
+                              <line x1="80" y1="124" x2="80" y2="156" stroke="${accent}" stroke-width="2"/>
+                              <line x1="100" y1="124" x2="100" y2="156" stroke="${accent}" stroke-width="2"/>
+                              <line x1="120" y1="124" x2="120" y2="156" stroke="${accent}" stroke-width="2"/>
+                              <line x1="68" y1="158" x2="132" y2="158" stroke="${accent}" stroke-width="2"/>`;
+                    break;
+                default:
+                    emblem = `<path d="M84 158 C96 140 110 122 122 110 C112 116 98 128 90 144" stroke="${accent}" stroke-width="2" fill="none"/>
+                              <ellipse cx="105" cy="128" rx="13" ry="5" transform="rotate(-40 105 128)" fill="${accent}" fill-opacity="0.35"/>`;
+            }
+
+            const words = book.title.split(' ');
+            const lines = [];
+            let line = '';
+            words.forEach(w => {
+                if ((line + ' ' + w).trim().length <= 16) {
+                    line = (line + ' ' + w).trim();
+                } else {
+                    if (line) lines.push(line);
+                    line = w;
+                }
+            });
+            if (line) lines.push(line);
+
+            const fontSize = lines.length >= 4 ? '12' : '13.5';
+            const titleSVG = lines.slice(0, 4).map((l, idx) => {
+                const y = 52 + idx * 17;
+                return `<text x="104" y="${y}" text-anchor="middle" fill="#FFFFFF" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="${fontSize}">${escapeHTML(l)}</text>`;
+            }).join('');
+
+            return `
+                <svg viewBox="0 0 200 300" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="g-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${bg1}"/>
+                            <stop offset="100%" stop-color="${bg2}"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="200" height="300" fill="url(#g-${uid})"/>
+                    <rect x="15" y="12" width="175" height="276" rx="3" fill="none" stroke="${accent}" stroke-width="1" stroke-opacity="0.5"/>
+                    <rect x="19" y="16" width="167" height="268" rx="2" fill="none" stroke="${accent}" stroke-width="0.4" stroke-opacity="0.3"/>
+
+                    <text x="104" y="30" text-anchor="middle" fill="${accent}" font-family="sans-serif" font-size="6" font-weight="700" letter-spacing="2">EDIÇÃO OFICIAL</text>
+                    ${titleSVG}
+
+                    <g transform="translate(4, 26)">
+                        ${emblem}
+                    </g>
+
+                    <line x1="62" y1="244" x2="146" y2="244" stroke="${accent}" stroke-width="0.8" stroke-opacity="0.6"/>
+                    <text x="104" y="261" text-anchor="middle" fill="${accent}" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="9.5" letter-spacing="1.2">GMENDONÇA</text>
+                    <text x="104" y="274" text-anchor="middle" fill="#FAF6EE" font-family="sans-serif" font-weight="600" font-size="8.5" letter-spacing="2.2">BARBOSA</text>
+                </svg>
+            `;
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function formatBRL(val) {
+            return Number(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // ============================================================
+        // 4. VITRINES DA TELA INICIAL
+        // ============================================================
+        function createMiniShelfCard(book, shelfKey) {
+            const hasAmazon = Boolean(book.amazonUrl);
+            return `
+                <div class="snap-start shrink-0 w-40 bg-white rounded-2xl p-2.5 border border-ivory-200 shadow-2xs hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div onclick="openBookModal('${book.id}')" class="w-full rounded-r-xl rounded-l-sm overflow-hidden shadow-md book-spine relative mb-2 cursor-pointer active:scale-95 transition">
+                            ${renderBookCoverHTML(book, shelfKey, true)}
+                        </div>
+                        <span class="text-[9px] font-bold text-gold-600 uppercase tracking-wider block truncate">${book.category}</span>
+                        <h4 onclick="openBookModal('${book.id}')" class="font-serif text-xs font-bold text-midnight-900 leading-snug line-clamp-2 mt-0.5 cursor-pointer">${book.title}</h4>
+                    </div>
+
+                    <div class="mt-2 pt-1.5 border-t border-ivory-100 space-y-1.5">
+                        <div class="text-[10px] leading-tight">
+                            <div class="flex justify-between items-center">
+                                <span class="text-ink/65">UICLAP:</span>
+                                <strong class="text-midnight-900">${formatBRL(book.uiclapPrice)}</strong>
+                            </div>
+                            ${hasAmazon ? `
+                                <div class="flex justify-between items-center text-amber-800 mt-0.5">
+                                    <span>Kindle:</span>
+                                    <strong>${formatBRL(book.amazonPrice)}</strong>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="flex gap-1">
+                            <a href="${book.uiclapUrl}" target="_blank" rel="noopener noreferrer"
+                               class="flex-1 text-[10px] font-bold bg-midnight-900 text-gold-300 py-1.5 rounded-lg text-center hover:bg-midnight-800 transition">
+                                UICLAP
+                            </a>
+                            ${hasAmazon ? `
+                                <a href="${book.amazonUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="flex-1 text-[10px] font-extrabold bg-gold-400 text-midnight-950 py-1.5 rounded-lg text-center hover:bg-gold-300 transition">
+                                    Amazon
+                                </a>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHomeShelves() {
+            // 1. Disponíveis na Amazon & UICLAP (9 obras)
+            const amazonBooks = BOOKS.filter(b => Boolean(b.amazonUrl));
+            document.getElementById('shelf-amazon').innerHTML = amazonBooks.map(b => createMiniShelfCard(b, 'amz')).join('');
+
+            // 2. Série Coronel Reyzig
+            const reyzigBooks = BOOKS.filter(b => b.category === 'Série Reyzig');
+            document.getElementById('shelf-reyzig').innerHTML = reyzigBooks.map(b => createMiniShelfCard(b, 'rey')).join('');
+
+            // 3. Crônicas de Fortaleza & Humor
+            const cronicasBooks = BOOKS.filter(b => b.category === 'Crônicas & Humor');
+            document.getElementById('shelf-cronicas').innerHTML = cronicasBooks.map(b => createMiniShelfCard(b, 'cron')).join('');
+
+            // 4. Ficção Histórica & Mistério
+            const historicaBooks = BOOKS.filter(b => b.category === 'Ficção Histórica' || b.category === 'Suspense & Mistério');
+            document.getElementById('shelf-historica').innerHTML = historicaBooks.map(b => createMiniShelfCard(b, 'hist')).join('');
+
+            // 5. Edições Internacionais
+            const intlBooks = BOOKS.filter(b => b.category === 'Edições em Inglês');
+            document.getElementById('shelf-internacional').innerHTML = intlBooks.map(b => createMiniShelfCard(b, 'intl')).join('');
+
+            // 6. Grid de Gêneros
+            const categories = [...new Set(BOOKS.map(b => b.category))];
+            document.getElementById('home-genre-grid').innerHTML = categories.map(cat => {
+                const count = BOOKS.filter(b => b.category === cat).length;
+                return `
+                    <button onclick="goToCategory('${cat}')" class="p-3 rounded-xl bg-white border border-ivory-200 hover:border-gold-600/50 text-left flex items-center justify-between transition active:scale-[0.98]">
+                        <span class="text-xs font-bold text-midnight-900 leading-tight pr-1">${cat}</span>
+                        <span class="text-[10px] font-extrabold bg-ivory-100 text-midnight-900 px-2 py-0.5 rounded-full shrink-0">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // 5. CATÁLOGO (31 OBRAS)
+        // ============================================================
+        function renderFilterChips() {
+            const amazonCount = BOOKS.filter(b => Boolean(b.amazonUrl)).length;
+            const categories = [...new Set(BOOKS.map(b => b.category))];
+            const filters = [
+                { key: 'Todos', label: `Todos (${BOOKS.length})` },
+                { key: 'Amazon', label: `Com Amazon (${amazonCount})`, highlight: true },
+                ...categories.map(cat => ({
+                    key: cat,
+                    label: `${cat} (${BOOKS.filter(b => b.category === cat).length})`
+                }))
+            ];
+
+            document.getElementById('genre-filters').innerHTML = filters.map(f => {
+                const isActive = activeFilter === f.key;
+                let cls = 'bg-white text-midnight-900 border border-ivory-300 hover:border-gold-600/50';
+                if (isActive) {
+                    cls = 'bg-midnight-900 text-gold-300 shadow-2xs border border-midnight-900';
+                } else if (f.highlight) {
+                    cls = 'bg-amber-50 text-amber-900 border border-amber-300 font-bold';
+                }
+
+                return `
+                    <button onclick="setCatalogFilter('${f.key}')"
+                            class="px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition ${cls}">
+                        ${f.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const sortBy = document.getElementById('sort-select').value;
+
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (query) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+
+            let filtered = BOOKS.filter(book => {
+                const matchFilter =
+                    activeFilter === 'Todos' ? true :
+                    activeFilter === 'Amazon' ? Boolean(book.amazonUrl) :
+                    book.category === activeFilter;
+
+                const matchQuery = !query ||
+                    book.title.toLowerCase().includes(query) ||
+                    book.subtitle.toLowerCase().includes(query) ||
+                    book.category.toLowerCase().includes(query) ||
+                    book.synopsis.toLowerCase().includes(query);
+
+                return matchFilter && matchQuery;
+            });
+
+            if (sortBy === 'az') {
+                filtered.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
+            } else if (sortBy === 'uiclap-asc') {
+                filtered.sort((a, b) => a.uiclapPrice - b.uiclapPrice);
+            } else if (sortBy === 'amazon-asc') {
+                filtered.sort((a, b) => {
+                    const pa = a.amazonPrice !== null ? a.amazonPrice : 9999;
+                    const pb = b.amazonPrice !== null ? b.amazonPrice : 9999;
+                    return pa - pb;
+                });
+            }
+
+            document.getElementById('catalog-counter-text').textContent = `Exibindo ${filtered.length} de ${BOOKS.length} obras publicadas`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-2 bg-white rounded-2xl p-8 text-center border border-ivory-200">
+                        <i class="ph ph-magnifying-glass text-3xl text-midnight-800/40 mb-2"></i>
+                        <p class="font-serif font-bold text-midnight-900 text-base">Nenhum livro encontrado</p>
+                        <p class="text-xs text-ink/65 mt-1">Tente outro termo ou toque em "Todos (31)".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(book => {
+                const hasAmazon = Boolean(book.amazonUrl);
+                return `
+                    <article class="bg-white rounded-2xl p-2.5 border border-ivory-200 shadow-2xs hover:border-gold-600/50 transition flex flex-col justify-between">
+                        <div>
+                            <div onclick="openBookModal('${book.id}')" class="w-full rounded-r-xl rounded-l-sm overflow-hidden shadow-book book-spine relative cursor-pointer active:scale-[0.97] transition mb-2.5">
+                                ${renderBookCoverHTML(book, 'cat', true)}
+                            </div>
+
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-gold-600 block truncate">${book.category}</span>
+                            <h3 onclick="openBookModal('${book.id}')" class="font-serif text-[13px] font-bold text-midnight-900 leading-snug line-clamp-2 mt-0.5 cursor-pointer hover:text-gold-600 transition">
+                                ${book.title}
+                            </h3>
+                            <p class="text-[10px] text-ink/65 line-clamp-1 mt-0.5">${book.subtitle}</p>
+                        </div>
+
+                        <div class="mt-2.5 pt-2 border-t border-ivory-100">
+                            <!-- Exibição Clara dos Dois Preços -->
+                            <div class="mb-2 text-[11px] space-y-0.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-ink/70">Físico UICLAP</span>
+                                    <strong class="text-midnight-900">${formatBRL(book.uiclapPrice)}</strong>
+                                </div>
+                                ${hasAmazon ? `
+                                    <div class="flex items-center justify-between text-amber-800">
+                                        <span>Kindle/Amazon</span>
+                                        <strong>${formatBRL(book.amazonPrice)}</strong>
+                                    </div>
+                                ` : `
+                                    <div class="flex items-center justify-between text-ink/40 text-[10px]">
+                                        <span>Edição Exclusiva</span>
+                                        <span>UICLAP</span>
+                                    </div>
+                                `}
+                            </div>
+
+                            <!-- Ações Diretas -->
+                            <div class="flex items-center gap-1">
+                                <a href="${book.uiclapUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="flex-1 py-2 px-1.5 rounded-xl bg-midnight-900 hover:bg-midnight-800 text-gold-300 text-[10px] font-bold text-center shadow-2xs transition active:scale-95">
+                                    UICLAP
+                                </a>
+                                ${hasAmazon ? `
+                                    <a href="${book.amazonUrl}" target="_blank" rel="noopener noreferrer"
+                                       class="flex-1 py-2 px-1.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-midnight-950 text-[10px] font-extrabold text-center shadow-2xs transition active:scale-95">
+                                        Amazon
+                                    </a>
+                                ` : ''}
+                                <button onclick="addToCart('${book.id}')" title="Adicionar à sacola" aria-label="Adicionar à sacola"
+                                        class="w-8 h-8 rounded-xl bg-ivory-100 hover:bg-gold-400/25 border border-ivory-300 text-midnight-900 flex items-center justify-center shrink-0 transition active:scale-90">
+                                    <i class="ph-bold ph-shopping-bag text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function setCatalogFilter(filterKey) {
+            activeFilter = filterKey;
+            renderFilterChips();
+            renderCatalog();
+        }
+
+        function goToCategory(cat) {
+            switchTab('catalogo');
+            setCatalogFilter(cat);
+        }
+
+        function openAmazonFilter() {
+            switchTab('catalogo');
+            setCatalogFilter('Amazon');
+        }
+
+        function openQuickSearch() {
+            switchTab('catalogo');
+            setTimeout(() => document.getElementById('search-input').focus(), 120);
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            renderCatalog();
+        }
+
+        // ============================================================
+        // 6. NAVEGAÇÃO ENTRE ABAS
+        // ============================================================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`view-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabName;
+                const icon = btn.querySelector('.nav-icon');
+                const label = btn.querySelector('span:last-child');
+                if (active) {
+                    btn.classList.remove('text-ink/60');
+                    btn.classList.add('text-midnight-900');
+                    icon.className = icon.className.replace('ph ', 'ph-fill ') + ' text-gold-600';
+                    label.classList.add('font-bold');
+                } else {
+                    btn.classList.add('text-ink/60');
+                    btn.classList.remove('text-midnight-900');
+                    icon.className = icon.className.replace('ph-fill ', 'ph ').replace(' text-gold-600', '');
+                    label.classList.remove('font-bold');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (tabName === 'sacola') renderCart();
+        }
+
+        // ============================================================
+        // 7. MODAL DE DETALHES DO LIVRO & LEITOR AJUSTÁVEL
+        // ============================================================
+        function openBookModal(bookId) {
+            const book = BOOKS.find(b => b.id === bookId);
+            if (!book) return;
+
+            const hasAmazon = Boolean(book.amazonUrl);
+
+            const coverBox = document.getElementById('modal-cover-box');
+            coverBox.classList.remove('scale-150', 'z-30', 'cursor-zoom-out');
+            coverBox.classList.add('cursor-zoom-in');
+            coverBox.innerHTML = renderBookCoverHTML(book, 'modal', false);
+
+            document.getElementById('modal-category-badge').textContent = book.category;
+            const dualBadge = document.getElementById('modal-dual-badge');
+            if (hasAmazon) dualBadge.classList.remove('hidden');
+            else dualBadge.classList.add('hidden');
+
+            document.getElementById('modal-book-title').textContent = book.title;
+            document.getElementById('modal-book-subtitle').textContent = book.subtitle;
+
+            // Preços
+            document.getElementById('modal-uiclap-price').textContent = formatBRL(book.uiclapPrice);
+            const amazonPriceRow = document.getElementById('modal-amazon-price-row');
+            if (hasAmazon) {
+                amazonPriceRow.classList.remove('hidden');
+                document.getElementById('modal-amazon-price').textContent = formatBRL(book.amazonPrice);
+            } else {
+                amazonPriceRow.classList.add('hidden');
+            }
+
+            // Botões de Compra
+            const uiclapBtn = document.getElementById('modal-uiclap-btn');
+            uiclapBtn.href = book.uiclapUrl;
+            document.getElementById('modal-uiclap-btn-text').textContent = `Comprar na UICLAP (${formatBRL(book.uiclapPrice)})`;
+
+            const amazonBtn = document.getElementById('modal-amazon-btn');
+            if (hasAmazon) {
+                amazonBtn.classList.remove('hidden');
+                amazonBtn.classList.add('flex');
+                amazonBtn.href = book.amazonUrl;
+                document.getElementById('modal-amazon-btn-text').textContent = `Comprar na Amazon (${formatBRL(book.amazonPrice)})`;
+            } else {
+                amazonBtn.classList.add('hidden');
+                amazonBtn.classList.remove('flex');
+            }
+
+            document.getElementById('modal-book-synopsis').textContent = book.synopsis;
+
+            const excerptEl = document.getElementById('modal-book-excerpt');
+            excerptEl.style.fontSize = `${excerptFontSize}px`;
+            excerptEl.textContent = book.excerpt;
+
+            document.getElementById('modal-add-bag-btn').onclick = () => {
+                addToCart(book.id);
+                closeBookModal();
+            };
+
+            document.getElementById('modal-share-btn').onclick = () => {
+                let shareMsg = `Conheça o livro "${book.title}" de GMENDONÇA BARBOSA.\n• Físico UICLAP (${formatBRL(book.uiclapPrice)}): ${book.uiclapUrl}`;
+                if (hasAmazon) {
+                    shareMsg += `\n• Kindle/Amazon (${formatBRL(book.amazonPrice)}): ${book.amazonUrl}`;
+                }
+                shareContent(`${book.title} — GMENDONÇA BARBOSA`, shareMsg, book.uiclapUrl);
+            };
+
+            const modal = document.getElementById('book-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function toggleCoverZoom(el) {
+            if (el.classList.contains('scale-150')) {
+                el.classList.remove('scale-150', 'z-30', 'cursor-zoom-out');
+                el.classList.add('cursor-zoom-in');
+            } else {
+                el.classList.add('scale-150', 'z-30', 'cursor-zoom-out');
+                el.classList.remove('cursor-zoom-in');
+            }
+        }
+
+        function closeBookModal() {
+            const modal = document.getElementById('book-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function adjustExcerptFont(delta) {
+            excerptFontSize = Math.min(24, Math.max(13, excerptFontSize + delta * 2));
+            document.getElementById('modal-book-excerpt').style.fontSize = `${excerptFontSize}px`;
+        }
+
+        document.getElementById('book-detail-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeBookModal();
+        });
+
+        // ============================================================
+        // 8. SACOLA & FECHAMENTO WHATSAPP (85 98949-7099)
+        // ============================================================
+        function addToCart(bookId) {
+            const existing = cart.find(item => item.bookId === bookId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ bookId, qty: 1 });
+            }
+            saveCart();
+            updateCartBadges();
+            showToast('Adicionado à sacola de pedidos!');
+        }
+
+        function updateCartQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+            renderCart();
+            updateCartBadges();
+        }
+
+        function clearCart() {
+            cart = [];
+            saveCart();
+            renderCart();
+            updateCartBadges();
+            showToast('Sacola esvaziada');
+        }
+
+        function saveCart() {
+            localStorage.setItem('gmb_sacola_v4', JSON.stringify(cart));
+        }
+
+        function updateCartBadges() {
+            const total = cart.reduce((sum, i) => sum + i.qty, 0);
+            [document.getElementById('top-cart-badge'), document.getElementById('nav-cart-badge')].forEach(badge => {
+                if (!badge) return;
+                if (total > 0) {
+                    badge.textContent = total;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            });
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const emptyState = document.getElementById('empty-cart-state');
+            const checkoutPanel = document.getElementById('checkout-panel');
+            const clearBtn = document.getElementById('clear-cart-btn');
+
+            if (cart.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                checkoutPanel.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            checkoutPanel.classList.remove('hidden');
+            clearBtn.classList.remove('hidden');
+
+            let totalValue = 0;
+            let totalQty = 0;
+
+            container.innerHTML = cart.map((item, idx) => {
+                const book = BOOKS.find(b => b.id === item.bookId);
+                if (!book) return '';
+                const sub = book.uiclapPrice * item.qty;
+                totalValue += sub;
+                totalQty += item.qty;
+
+                return `
+                    <div class="bg-white p-3 rounded-2xl border border-ivory-200 shadow-2xs flex items-center gap-3">
+                        <div class="w-12 shrink-0 rounded-r-lg rounded-l-sm overflow-hidden shadow book-spine relative">
+                            ${renderBookCoverHTML(book, 'cart', false)}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-serif text-xs sm:text-sm font-bold text-midnight-900 truncate">${book.title}</h4>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="text-[11px] text-ink/65">${formatBRL(book.uiclapPrice)} un.</span>
+                                <a href="${book.uiclapUrl}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-gold-600 underline">UICLAP</a>
+                                ${book.amazonUrl ? `<a href="${book.amazonUrl}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-amber-800 underline">Amazon</a>` : ''}
+                            </div>
+                            <div class="mt-2 flex items-center justify-between">
+                                <span class="font-bold text-sm text-midnight-900">${formatBRL(sub)}</span>
+                                <div class="flex items-center gap-2 bg-ivory-100 rounded-lg p-0.5 border border-ivory-200">
+                                    <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded bg-white text-midnight-900 font-bold text-xs flex items-center justify-center shadow-2xs">-</button>
+                                    <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                                    <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded bg-midnight-900 text-gold-300 font-bold text-xs flex items-center justify-center shadow-2xs">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('summary-count').textContent = totalQty;
+            document.getElementById('summary-subtotal').textContent = formatBRL(totalValue);
+            document.getElementById('summary-total').textContent = formatBRL(totalValue);
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('buyer-name').value.trim();
+            const city = document.getElementById('buyer-city').value.trim();
+            const wantAutograph = document.getElementById('want-autograph').checked;
+            const dedication = document.getElementById('buyer-dedication').value.trim();
+
+            if (!name || !city) {
+                showToast('Preencha seu nome e cidade/CEP.', 'warning');
+                if (!name) document.getElementById('buyer-name').focus();
+                else document.getElementById('buyer-city').focus();
+                return;
+            }
+
+            let total = 0;
+            const lines = cart.map((item, i) => {
+                const book = BOOKS.find(b => b.id === item.bookId);
+                const sub = book.uiclapPrice * item.qty;
+                total += sub;
+                return `${i + 1}. *${book.title}* — ${item.qty}x (${formatBRL(sub)})`;
+            });
+
+            let msg = `Olá, *GMENDONÇA BARBOSA*! Gostaria de encomendar os seguintes exemplares pelo aplicativo oficial:\n\n`;
+            msg += `*LIVROS SELECIONADOS:*\n${lines.join('\n')}\n\n`;
+            msg += `*Subtotal dos Livros:* ${formatBRL(total)}\n`;
+            msg += `*Leitor(a):* ${name}\n`;
+            msg += `*Cidade/CEP:* ${city}\n`;
+            msg += `*Autógrafo do Autor:* ${wantAutograph ? 'Sim' : 'Não'}\n`;
+            if (dedication) {
+                msg += `*Dedicatória:* ${dedication}\n`;
+            }
+            msg += `\nAguardo confirmação do frete e dados para pagamento. Muito obrigado(a)!`;
+
+            window.open(`https://wa.me/5585989497099?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // ============================================================
+        // 9. COMPARTILHAMENTO NATIVO & TOAST
+        // ============================================================
+        async function shareContent(title, text, customUrl = null) {
+            const url = customUrl || window.location.href;
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title, text, url });
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                }
+            }
+            const ta = document.createElement('textarea');
+            ta.value = `${title}\n${text}\n${url}`;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Link copiado para compartilhar!');
+            } catch (e) {
+                showToast('Pronto para compartilhar!');
+            }
+            document.body.removeChild(ta);
+        }
+
+        let toastTimer = null;
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-msg');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = msg;
+            iconEl.className = type === 'warning'
+                ? 'ph-fill ph-warning-circle text-amber-400 text-base'
+                : 'ph-fill ph-check-circle text-gold-400 text-base';
+
+            box.classList.remove('opacity-0', '-translate-y-2');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', '-translate-y-2');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        // ============================================================
+        // 10. INICIALIZAÇÃO DO APP
+        // ============================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHomeShelves();
+            renderFilterChips();
+            renderCatalog();
+            updateCartBadges();
+        });
+    </script>
+</body>
+</html>
